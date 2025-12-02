@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: lolihand_moveit
+    relative_path: urdf/ik_model/urdf/lolihand.urdf
+    xacro_args: ""
+  SRDF:
+    relative_path: config/lolihand.srdf
+  CONFIG:
+    author_name: Hattori Tomomasa
+    author_email: tomomat09@gmail.com
+    generated_timestamp: 1735811252

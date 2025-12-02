@@ -1,0 +1,160 @@
+<robot name="lolihand" version="1.0">
+  <material name="white">
+    <color rgba="1.0 1.0 1.0 1.0"/>
+  </material>
+
+  <joint name="base_link" type="fixed">
+    <origin rpy="1.57080 0.00000 -3.14159" xyz="0.00000 0.00000 0.00000"/>
+    <parent link="base_link"/>
+    <child link="joint1_link"/>
+  </joint>
+
+  <joint name="hand" type="revolute">
+    <limit lower="0" upper="0" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="-0.00000 0.00000 -1.57080" xyz="-0.00133 0.00505 -0.12224"/>
+    <parent link="hand_unit_link"/>
+    <child link="holdhand_link"/>
+    <axis xyz="1.00000 0.00000 0.00000"/>
+  </joint>
+
+  <joint name="joint1" type="revolute">
+    <limit lower="-1.57080" upper="2.19911" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="1.57080 0.00000 -3.14159" xyz="0.00000 0.00000 0.00000"/>
+    <parent link="joint1_link"/>
+    <child link="joint2_link"/>
+    <axis xyz="-1.00000 0.00000 0.00000"/>
+  </joint>
+
+  <joint name="joint2" type="revolute">
+    <limit lower="-0.25132" upper="1.84307" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="-0.04514 0.00015 0.02489"/>
+    <parent link="joint2_link"/>
+    <child link="joint3_link"/>
+    <axis xyz="0.00000 0.00000 -1.00000"/>
+  </joint>
+
+  <joint name="joint3" type="revolute">
+    <limit lower="-1.61268" upper="1.57080" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00024 -0.09905 -0.02362"/>
+    <parent link="joint3_link"/>
+    <child link="joint4_link"/>
+    <axis xyz="0.00000 1.00000 0.00000"/>
+  </joint>
+
+  <joint name="joint4" type="revolute">
+    <limit lower="0.00000" upper="1.92684" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="-0.34271 1.57080 -0.34271" xyz="0.01696 -0.03553 0.00000"/>
+    <parent link="joint4_link"/>
+    <child link="joint5_link"/>
+    <axis xyz="0.00000 0.00000 -1.00000"/>
+  </joint>
+
+  <joint name="joint5" type="revolute">
+    <limit lower="-1.54985" upper="1.59174" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="1.57080 -0.00000 -3.14159" xyz="-0.00059 -0.05740 -0.01728"/>
+    <parent link="joint5_link"/>
+    <child link="hand_unit_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+
+  <link name="base_link"/>
+
+  <link name="hand_unit_link">
+    <visual name="hand_unit">
+      <origin rpy="-0.00000 -0.00000 0.00000" xyz="-0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/hand_unit.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="-0.00000 -0.00000 0.00000" xyz="-0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/hand_unit.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="holdhand_link"/>
+  
+  <link name="joint1_link">
+    <visual name="joint1">
+      <origin rpy="-0.00000 3.14159 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint1.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="-0.00000 3.14159 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint1.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="joint2_link">
+    <visual name="joint2">
+      <origin rpy="-0.00000 -0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint2.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="-0.00000 -0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint2.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>    
+    </collision>
+  </link>
+
+  <link name="joint3_link">
+    <visual name="joint3">
+      <origin rpy="0.00000 -0.00000 0.00000" xyz="-0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint3.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="0.00000 -0.00000 0.00000" xyz="-0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint3.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="joint4_link">
+    <visual name="joint4">
+      <origin rpy="0.00000 -0.00000 0.00000" xyz="-0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint4.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="0.00000 -0.00000 0.00000" xyz="-0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint4.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="joint5_link">
+    <visual name="joint5">
+      <origin rpy="-0.00000 -0.00000 -0.00000" xyz="-0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint5.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="-0.00000 -0.00000 -0.00000" xyz="-0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://lolihand_moveit/urdf/simulater_model/meshes/stl/joint5.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+  </link>
+
+</robot>

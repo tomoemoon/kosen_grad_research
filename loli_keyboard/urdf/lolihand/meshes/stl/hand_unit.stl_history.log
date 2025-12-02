@@ -1,0 +1,3 @@
+Instantiated with filepath=None->None, scale=[0.0010000001639127731, 0.0009999999310821295, 0.0010000001639127731], mesh=<bpy_struct, Mesh("hand_unit") at 0x00000242CC09A088>, meshname=hand_unit, material=None, mesh_orientation=None, {}
+->trying export of <bpy_struct, Mesh("hand_unit") at 0x00000242CC09A088> to D:\0_授業\卒業研究\0_data\lolihand\meshes\stl\hand_unit.stl
+->wrote stl to D:\0_授業\卒業研究\0_data\lolihand\meshes\stl\hand_unit.stl from bpy_types.Mesh
